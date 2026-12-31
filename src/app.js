@@ -16,7 +16,7 @@ const publicKey = /^0x[0-9a-f]{96}$/i
 const credentials = /^0x[0-9a-f]{64}$/i
 const pageSize = 10
 let data = JSON.parse($('snapshot').textContent)
-let mode='balance', range=null, page=0, sort=0, order=1, filtered=[], timer
+let mode='trend', range=null, page=0, sort=0, order=1, filtered=[], timer
 try {
   const cached=JSON.parse(localStorage.getItem('beaconwatch-v1'))
   if(cached?.slot>data.slot && Number.isSafeInteger(cached.slot) && cached.total>=cached.rows.length &&
@@ -72,9 +72,16 @@ function binLabel(i){
 }
 function drawChart(){
   const chart=$('chart'), axis=$('axis'), tip=$('tip')
+  const trend=mode==='trend'
+  $('chartTitle').textContent=trend?'Active 0x00 validators':'Validator distribution'
+  $('byTrend').setAttribute('aria-pressed',trend)
+  $('trend').hidden=!trend
+  chart.hidden=axis.hidden=document.querySelector('.chartHead').hidden=trend
+  tip.hidden=true
   const balance=mode==='balance'
   $('byBalance').setAttribute('aria-pressed',balance)
-  $('byYear').setAttribute('aria-pressed',!balance)
+  $('byYear').setAttribute('aria-pressed',mode==='year')
+  if(trend)return drawTrend()
   const bins=Array(balance?30:stamp(data.slot).getUTCFullYear()-2019).fill(0)
   for(const row of data.rows)bins[binFor(row)]++
   const max=Math.max(1,...bins)
@@ -124,6 +131,7 @@ function group(next){
   drawChart()
   filter()
 }
+$('byTrend').onclick=()=>group('trend')
 $('byBalance').onclick=()=>group('balance')
 $('clearRange').onclick=()=>group(mode)
 $('byYear').onclick=()=>group('year')
@@ -211,11 +219,16 @@ function sources(){
   openDialog('Data & methodology',`
     <h3>Finalized mainnet slot ${fmt(data.slot)}</h3>
     <p>${date(stamp(data.slot))} at ${stamp(data.slot).toISOString().slice(11,19)} UTC. The snapshot uses the active validator set from PublicNode’s Ethereum Beacon API. It includes exiting and slashed validators while they remain active. Pending and exited validators are excluded.</p>
-    <p>The explorer shows validators whose withdrawal credentials start with 0x00. A validator can be active even if it has stopped attesting. Select a chart bar to filter the list. Balance bins are 0.25 ETH wide, with separate groups below 34 ETH and at or above 41 ETH.</p>
+    <p>The explorer shows validators whose withdrawal credentials start with 0x00. A validator can be active even if it has stopped attesting. Select a distribution bar to filter the list. Balance bins are 0.25 ETH wide, with separate groups below 34 ETH and at or above 41 ETH.</p>
     <p>The hosted page refreshes its snapshot every six hours when the scheduled job succeeds. Reload to see the latest publication, or use the refresh icon for a newer local snapshot.</p>
     <p>${link('https://github.com/mo-anon/beaconwatch/actions/workflows/pages.yml','See update history')}</p>
     <h3>ETH at risk</h3>
     <p>The sum of these validators’ actual balances, including rewards, rounded to the nearest ETH. These balances could become inaccessible if the planned Izar changes take effect before conversion.</p>
+    <h3>Active validator history</h3>
+    <p>January 1 through December 30, 2026 are reconstructed daily counts at the last slot of each UTC day. They combine historical credential changes with validator activation and exit epochs. From December 31 onward the chart uses finalized snapshots. The last point includes any newer refresh in this browser.</p>
+    <p>Hover, touch or use the arrow keys to inspect a point. The change compares the first and last points shown. Activations and exits also affect the count.</p>
+    <p>${link('https://github.com/ethpandaops/xatu-data','ethPandaOps Xatu data')} · ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}</p>
+    <p>${link('https://github.com/mo-anon/beaconwatch#history','History and methodology')}</p>
     <h3>Comparison baseline</h3>
     <p>The Ethereum Foundation reported 8,509 active 0x00 validators on December 10, 2026. The percentage shows the net change in count. Exits and activations can also change the total.</p>
     <p>${link(foundation,'Foundation announcement')}</p>
@@ -373,5 +386,6 @@ $('refresh').onclick=()=>{
   }
 }
 
+initTrend()
 render()
 nav()

@@ -45,8 +45,14 @@
 </section>
 <div class="analytics">
 <section class="panel distribution">
-<div class="row"><h2>Validator distribution</h2>
-<div class="switch" aria-label="Group validators by"><button aria-pressed="true" id="byBalance">Balance</button><button aria-pressed="false" id="byYear">Activation year</button></div></div>
+<div class="row"><h2 id="chartTitle">Active 0x00 validators</h2>
+<div class="switch" aria-label="Chart view"><button aria-pressed="true" id="byTrend">Trend</button><button aria-pressed="false" id="byBalance">Balance</button><button aria-pressed="false" id="byYear">Activation year</button></div></div>
+<div id="trend">
+<div class="trendBar"><div class="delta"><span id="net"></span><button class="help" aria-label="How the trend was calculated" data-source>[icon:info]</button></div>
+<div class="period" aria-label="Time range"><button data-days="30">30D</button><button data-days="90">90D</button><button data-days="0" aria-pressed="true">All</button></div></div>
+<div id="plot" role="slider" tabindex="0" aria-label="Active validators by date" aria-valuemin="0"></div>
+<div id="dates" aria-hidden="true"></div>
+</div>
 <div class="chartHead"><span class="dot"></span>Active 0x00 validators</div>
 <div id="chart" role="group" aria-label="Select a bar to filter validators"></div>
 <div id="axis"></div>
@@ -80,8 +86,10 @@
 </div></main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="round" id="close" aria-label="Close dialog">[icon:x]</button></div><div id="body"></div></dialog>
 <div id="message" role="status" hidden></div>
+<script id="series" type="application/json">@@history.json</script>
 <script id="snapshot" type="application/json">@@snapshot.json</script>
 <script id="worker" type="text/plain">@@refresh.js</script>
+<script>@@trend.js</script>
 <script>@@app.js</script>
 <!--
 @@font-license.txt
