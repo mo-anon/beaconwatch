@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>0x00 validator tracker · Beaconwatch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23644bf1' d='M16 0 5 17 16 22 27 17ZM5 20 16 32 27 20 16 25Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,@@font) format("woff2");font-weight:100 1000;font-display:swap}
+@@styles.css
+</style>
+</head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>@@symbols</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 36 38" width="33" height="36" aria-hidden="true">
+<path fill="#6952f4" d="M18 1 1 11l17 10 17-10Z"/><path fill="#9e8dff" d="M18 1v20l17-10Z"/>
+<path fill="#6545ea" d="m1 19 5-3 12 7 12-7 5 3-17 10Z"/><path fill="#917dfa" d="m18 23 12-7 5 3-17 10Z"/>
+<path fill="#5136d4" d="m1 27 5-3 12 7 12-7 5 3-17 10Z"/><path fill="#806af5" d="m18 31 12-7 5 3-17 10Z"/></svg>Beaconwatch</a>
+<nav><a href="#top" id="overviewLink" aria-current="location">Overview</a><a href="#validators" id="listLink">Validators</a><button data-guide>Migration guide</button></nav>
+<div class="tools"><span class="network"><span></span>Ethereum Mainnet</span>
+<button class="round" id="theme" aria-label="Toggle dark mode">[icon:moon]</button>
+<button class="primary" data-check>[icon:search]Check validator</button></div>
+</div></header>
+<main>
+<section class="hero">
+@@landscape.svg
+<div class="wrap">
+<h1>0x00 validator tracker</h1>
+<p>Track the retirement of BLS withdrawal credentials on Ethereum.</p>
+<div class="update"><button id="provenance" title="View data sources">[icon:clock-3]<span id="asof"></span></button><button id="refresh" title="Refresh network snapshot" aria-label="Refresh network snapshot">[icon:refresh-cw]</button></div>
+</div></section>
+<div class="wrap dashboard">
+<section class="panel metrics" aria-label="Mainnet snapshot">
+<div><div class="label"><span class="badge">[icon:users-round]</span>Active 0x00 validators</div>
+<div class="amount"><strong id="active"></strong><span id="change" class="change"></span></div>
+<small>Compared with Dec 10, 2026</small></div>
+<div><div class="label"><span class="badge"><svg viewBox="0 0 18 28" width="15" height="22" aria-hidden="true"><path fill="currentColor" d="M9 0 0 15l9 5 9-5Z M0 17l9 11 9-11-9 5Z"/><path fill="white" opacity=".38" d="M9 0 0 15l9 5ZM9 22v6L0 17Z"/><path fill="#312389" opacity=".35" d="M9 11 0 15l9 5 9-5Z"/></svg></span>ETH at risk<button class="help" aria-label="How ETH at risk is calculated" data-source>[icon:info]</button></div>
+<div class="amount"><strong id="eth"></strong> <b>ETH</b></div>
+<small id="average"></small></div>
+<div><div class="label"><span class="badge">[icon:chart-pie]</span>Share of active validators</div>
+<div class="amount"><strong id="share"></strong></div>
+<small id="total"></small></div>
+</section>
+<div class="analytics">
+<section class="panel distribution">
+<div class="row"><h2>Validator distribution</h2>
+<div class="switch" aria-label="Group validators by"><button aria-pressed="true" id="byBalance">Balance</button><button aria-pressed="false" id="byYear">Activation year</button></div></div>
+<div class="chartHead"><span class="dot"></span>Active 0x00 validators</div>
+<div id="chart" role="group" aria-label="Select a bar to filter validators"></div>
+<div id="axis"></div>
+<div class="tip" id="tip" hidden></div>
+</section>
+<section class="panel timeline">
+<h2>Upgrade timeline</h2>
+<div class="step"><div class="row"><h3>Hegotá</h3><span>Expected 2027</span></div>
+<p>Deposits that would create 0x00 validators will be lost if processed after activation, even if queued earlier. Top-ups still work.</p></div>
+<div class="step next"><div class="row"><h3>Izar</h3><span>Date TBD</span></div>
+<p>Remaining 0x00 validators are expected to exit with their ETH locked. Convert before Izar.</p></div>
+<button class="link" data-guide>View migration guide [icon:arrow-right]</button>
+</section>
+</div>
+<section class="panel explorer" id="validators">
+<div class="row tabletop"><div class="title"><h2>Validator explorer</h2><span class="count" id="count"></span></div>
+<div class="filters">
+<label class="search">[icon:search]<input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search index or public key" aria-label="Search snapshot by validator index or public key"></label>
+<label class="select"><select id="status" aria-label="Status filter"><option value="">All statuses</option><option value="ongoing">Ongoing</option><option value="exiting">Exiting</option><option value="slashed">Slashed</option></select>[icon:chevron-down]</label>
+<button class="outline" id="export">[icon:download]Export CSV</button></div></div>
+<div class="applied" hidden><button class="link" id="clearRange"><span></span> [icon:x]</button></div>
+<div class="tablewrap"><table><thead><tr>
+<th><button data-sort="0">Validator [icon:arrow-up]</button></th><th>Public key</th>
+<th><button data-sort="1">Balance [icon:chevrons-up-down]</button></th><th>Status</th>
+<th><button data-sort="2">Activated [icon:chevrons-up-down]</button></th><th aria-label="External links"></th>
+</tr></thead><tbody id="results"></tbody></table></div>
+<div id="empty" hidden>No matching active 0x00 validators in this snapshot. <button class="link" data-check>Check a validator on mainnet</button></div>
+<div class="row pagination"><span id="pageInfo" aria-live="polite"></span><div><button id="prev" class="outline" aria-label="Previous page">[icon:chevron-left]</button><span id="page"></span><button id="next" class="outline" aria-label="Next page">[icon:chevron-right]</button></div></div>
+</section>
+<footer><button data-source>Data & methodology [icon:info]</button><a href="https://blog.ethereum.org/2026/12/31/disallow-new-0x00-validators" target="_blank" rel="noopener">Ethereum Foundation announcement [icon:arrow-up-right]</a></footer>
+</div></main>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button class="round" id="close" aria-label="Close dialog">[icon:x]</button></div><div id="body"></div></dialog>
+<div id="message" role="status" hidden></div>
+<script id="snapshot" type="application/json">@@snapshot.json</script>
+<script id="worker" type="text/plain">@@refresh.js</script>
+<script>@@app.js</script>
+<!--
+@@font-license.txt
+@@icons-license.txt
+-->
+</body></html>

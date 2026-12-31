@@ -1,0 +1,42 @@
+<svg class="landscape" viewBox="0 0 920 244" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dfdeff"/><stop offset=".58" stop-color="#f8e6fa"/><stop offset="1" stop-color="#ffdcbe"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white" stop-opacity=".14"/><stop offset=".58" stop-color="white"/></linearGradient>
+ <mask id="blend"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
+ <radialGradient id="halo"><stop stop-color="#fffbf6"/><stop offset="1" stop-color="#fff5ec" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#fffef6"/><stop offset="1" stop-color="#fff0d4"/></linearGradient>
+ <linearGradient id="front"><stop stop-color="#afa3f0"/><stop offset="1" stop-color="#635bbb"/></linearGradient>
+ <path id="star" d="M0-7 1-1 6 0 1 1 0 7 -1 1 -6 0 -1-1Z"/>
+ <path id="pine" d="M0-27 -4-16 -2-17 -6-9 -3-10 -8 0 8 0 3-10 6-9 2-17 4-16Z"/>
+</defs>
+<g mask="url(#blend)">
+ <path fill="url(#sky)" d="M0 0h920v244H0z"/>
+ <circle cx="566" cy="122" r="155" fill="url(#halo)"/>
+ <circle cx="566" cy="128" r="85" fill="url(#sunset)" opacity=".86"/>
+ <g fill="white" opacity=".8">
+ <path d="M637 97h185l-22-5-25-1-12-8-21-1-19-9-24 13-27 2Z M269 78h149l-30-6-18-8-17 3-15 6Z M373 125h159l-33-4-34-1-14-6-18 2-21-1-14 6Z M765 46h122l-25-4-27-1-9-4-8 4Z"/>
+ <use href="#star" x="642" y="46"/><use href="#star" x="405" y="36"/><use href="#star" x="728" y="62"/><use href="#star" x="462" y="96"/>
+ <circle cx="440" cy="50" r="1.5"/><circle cx="580" cy="15" r="1.5"/><circle cx="773" cy="28" r="2"/><circle cx="376" cy="96" r="1.5"/>
+ </g>
+ <g fill="#9e8bed"><use href="#star" x="494" y="59"/><use href="#star" x="685" y="111"/><use href="#star" x="627" y="89"/><circle cx="657" cy="65" r="1.5"/></g>
+ <path fill="#d2c8f7" d="M0 186 121 131 166 147 269 94 347 134 408 119 465 146 490 135 563 168 623 133 651 141 726 105 781 141 880 83 920 92V244H0Z"/>
+ <path fill="#eee5ff" d="m269 94 78 40-68-8-31 13Z M408 119l57 27-43-10Z M623 133l28 8-66 32Z M726 105l-21 25-54 11Z"/>
+ <path fill="#b9b1ed" d="M0 213 143 154 243 179 336 110 385 140 411 133 499 167 521 164 580 178 648 148 689 153 745 119 808 141 920 66V244H0Z"/>
+ <path fill="#e1d7fe" d="m336 110 49 30 26-7 88 34-67-11-40 9Z M648 148l-13 22-55 8Z M745 119l-38 40-18-6Z"/>
+ <path fill="#a19ae6" d="M173 211 336 110l-15 40-43 47Z M623 195l122-76 25 53Z"/>
+ <path fill="#c6bcff" d="M0 244H920L650 180 423 176Z"/>
+ <path fill="#eee1ff" d="m416 179 225 1-87 4 51 3-99 4 57-5Z"/>
+ <path fill="#938bdc" d="M0 226 198 139 260 155 319 144 374 162 421 159 523 195 405 212 0 244Z M579 200l114-35 47-7 84-74 96 55v105Z"/>
+ <path fill="#c3b9fa" d="M824 84l-42 77-89 4 47-7Z M319 144l55 18 47-3 102 36-135-17Z"/>
+ <path fill="#7973ca" d="m824 84 19 65 77 17-11-37Z M901 109l19-17v65Z M782 161l42-77-9 50Z"/>
+ <path fill="#a79ae8" d="m824 84 19 65 66-20Z M579 200l203-39-79 32Z"/>
+ <path fill="url(#front)" d="M0 244v-37l232-47 46 16 32-5 114 28 55 6 66 13 142-23 108-36 125-38v123Z"/>
+ <g fill="#7870c4"><use href="#pine" x="762" y="178"/><use href="#pine" x="751" y="179"/><use href="#pine" x="774" y="173"/><use href="#pine" x="714" y="196"/><use href="#pine" x="727" y="190"/><use href="#pine" x="370" y="193"/><use href="#pine" x="357" y="190"/></g>
+ <path fill="#5b53ac" d="M615 244 737 194 803 185 890 141 920 134v110Z"/>
+ <g fill="#5b53ac"><use href="#pine" transform="translate(800 192) scale(1.6)"/><use href="#pine" transform="translate(818 182) scale(1.2)"/><use href="#pine" transform="translate(849 172) scale(2.2)"/><use href="#pine" transform="translate(873 164) scale(1.6)"/><use href="#pine" transform="translate(901 159) scale(2.5)"/></g>
+ <g transform="translate(566 29)">
+ <path d="M0 0-39 65 0 47Z" fill="#aaa0ff"/><path d="M0 0 39 65 0 47Z" fill="#6755df"/>
+ <path d="M0 47-39 65 0 88Z" fill="#7562ec"/><path d="M0 47 39 65 0 88Z" fill="#3c3198"/>
+ <path d="M-39 73 0 128V96Z" fill="#9184f8"/><path d="M39 73 0 128V96Z" fill="#5140c6"/>
+ </g>
+</g></svg>
