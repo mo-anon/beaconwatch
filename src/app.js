@@ -212,6 +212,8 @@ function sources(){
     <h3>Finalized mainnet slot ${fmt(data.slot)}</h3>
     <p>${date(stamp(data.slot))} at ${stamp(data.slot).toISOString().slice(11,19)} UTC. The snapshot uses the active validator set from PublicNode’s Ethereum Beacon API. It includes exiting and slashed validators while they remain active. Pending and exited validators are excluded.</p>
     <p>The explorer shows validators whose withdrawal credentials start with 0x00. A validator can be active even if it has stopped attesting. Select a chart bar to filter the list. Balance bins are 0.25 ETH wide, with separate groups below 34 ETH and at or above 41 ETH.</p>
+    <p>The hosted page refreshes its snapshot every six hours when the scheduled job succeeds. Reload to see the latest publication, or use the refresh icon for a newer local snapshot.</p>
+    <p>${link('https://github.com/mo-anon/beaconwatch/actions/workflows/pages.yml','See update history')}</p>
     <h3>ETH at risk</h3>
     <p>The sum of these validators’ actual balances, including rewards, rounded to the nearest ETH. These balances could become inaccessible if the planned Izar changes take effect before conversion.</p>
     <h3>Comparison baseline</h3>

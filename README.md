@@ -6,6 +6,12 @@ Explore active Ethereum validators with 0x00 withdrawal credentials, check a pub
 
 ![Beaconwatch dashboard](preview.png)
 
+## Hosted updates
+
+[GitHub Actions](https://github.com/mo-anon/beaconwatch/actions/workflows/pages.yml) rebuilds the hosted page at 00:17, 06:17, 12:17 and 18:17 UTC, on pushes to main and on manual runs. Scheduled jobs can start late. Reload the page to see the latest published snapshot. The in-app refresh button can fetch an even newer snapshot for this browser.
+
+The workflow runs `node publish.mjs` with Node 24, checks that the finalized slot stays consistent and is under two hours old, and deploys only `dist/index.html`. If fetching fails three times, deployment is skipped and the previous site remains available. Refreshes do not write commits. The checked-in HTML is an offline copy with a fixed starting snapshot.
+
 ## Offline use
 
 Open [index.html](index.html) directly in a modern browser. This file includes all assets and the finalized Ethereum mainnet snapshot from slot 15,993,088. No server, wallet, API key or install is required.
